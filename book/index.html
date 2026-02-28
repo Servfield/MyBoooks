@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <title>目录 - 《X》</title>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="stylesheet" href="../assets/css/style.css" />
+  <script defer src="../config/site.config.js"></script>
+  <script defer src="../assets/js/app.js"></script>
+  <script defer src="../assets/js/book.js"></script>
+</head>
+<body>
+  <div class="nav">
+    <div class="container nav-inner">
+      <a class="brand" href="../index.html"><span data-site-title>《X》</span><span class="badge">目录</span></a>
+      <div class="nav-links">
+        <a href="../index.html">主页</a>
+        <a href="index.html">目录</a>
+        <a href="../discuss.html">讨论</a>
+        <a href="../sponsor.html">赞助</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="container">
+    <div id="continueBox"></div>
+
+    <div class="card">
+      <div class="h1">目录</div>
+      <div class="muted">点击章节开始阅读；阅读页支持主题切换、字号/行距/宽度调节、风格切换（古典/现代）、沉浸模式、书签与自动记忆阅读进度，并提供全文搜索。</div>
+
+      <div class="h2" style="margin-top:14px">搜索</div>
+      <div class="search-box">
+        <input id="searchInput" type="search" placeholder="按章节标题过滤，或在全文中搜索…" />
+        <button class="btn" id="searchByTitle">按标题过滤</button>
+        <button class="btn" id="searchFullText">全文搜索</button>
+      </div>
+      <div id="searchResults" class="muted" style="margin-top:10px"></div>
+
+      <div class="btns" id="chapterList" style="margin-top:14px"></div>
+    </div>
+
+    <div class="footer">提示：替换 <code>book/chapters/*.md</code> 并更新 <code>config/site.config.js</code> 的章节清单即可。</div>
+  </div>
+</body>
+</html>

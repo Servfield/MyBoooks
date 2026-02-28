@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <title>赞助 - 《X》</title>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="stylesheet" href="assets/css/style.css" />
+  <script defer src="config/site.config.js"></script>
+  <script defer src="assets/js/app.js"></script>
+</head>
+<body>
+  <div class="nav">
+    <div class="container nav-inner">
+      <a class="brand" href="index.html"><span data-site-title>《X》</span><span class="badge">赞助</span></a>
+      <div class="nav-links">
+        <a href="index.html">主页</a>
+        <a href="book/index.html">目录</a>
+        <a href="discuss.html">讨论</a>
+        <a href="sponsor.html">赞助</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="container">
+    <div class="card">
+      <div class="h1">赞助支持</div>
+      <div class="muted" id="sponsorHeadline">如果你喜欢这本书，欢迎赞助支持 ❤️</div>
+      <div class="btns" style="margin-top:14px">
+        <button class="btn" id="copyAll">复制全部地址</button>
+        <button class="btn" onclick="__APP.setTheme('light')">明</button>
+        <button class="btn" onclick="__APP.setTheme('dark')">暗</button>
+        <button class="btn" onclick="__APP.setTheme('parchment')">羊皮纸</button>
+        <button class="btn" onclick="__APP.setTheme('green')">护眼绿</button>
+      </div>
+      <div class="muted" style="margin-top:10px">你也可以把它当作“请我喝杯茶 / 添一盏灯”。谢谢你的支持。</div>
+    </div>
+
+    <div class="hero" style="margin-top:16px">
+      <div class="card">
+        <div class="h2">加密货币地址</div>
+        <div id="cryptoList" class="muted"></div>
+      </div>
+      <div class="card">
+        <div class="h2">收款二维码</div>
+        <div id="qrList" class="muted"></div>
+      </div>
+    </div>
+
+    <div class="footer">感谢你的支持！你也可以在讨论区提出建议或指出错别字。</div>
+  </div>
+
+<script>
+  document.addEventListener('DOMContentLoaded', ()=>{
+    const cfg = window.SITE_CONFIG;
+    const sp = cfg?.sponsor;
+    if (!sp) return;
+    document.getElementById('sponsorHeadline').textContent = sp.headline || '';
+
+    const safe = (s)=>String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+    const cryptoList = document.getElementById('cryptoList');
+    cryptoList.innerHTML = (sp.crypto||[]).map(x=>{
+      return `<div style="margin:10px 0">
+        <div><strong>${safe(x.label)}</strong></div>
+        <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">
+          <code style="padding:6px 8px;border:1px solid var(--border);border-radius:10px;background:var(--bg)">${safe(x.address)}</code>
+          <button class="btn" data-copy="${safe(x.address)}">复制</button>
+        </div>
+      </div>`;
+    }).join('') || '<div class="muted">（占位）请在 config/site.config.js 填写地址</div>';
+
+    const qrList = document.getElementById('qrList');
+    qrList.innerHTML = (sp.qrImages||[]).map(img=>{
+      return `<div style="margin:10px 0">
+        <img src="${img.src}" alt="${img.alt}" />
+        <div class="muted" style="margin-top:6px">${img.alt}</div>
+      </div>`;
+    }).join('') || '<div class="muted">（占位）请在 assets/img 放置二维码图片并在 config/site.config.js 引用</div>';
+
+    document.querySelectorAll('button[data-copy]').forEach(btn=>{
+      btn.addEventListener('click', async ()=>{
+        const val = btn.getAttribute('data-copy');
+        try{ await navigator.clipboard.writeText(val); btn.textContent = '已复制'; setTimeout(()=>btn.textContent='复制', 1200);}catch(e){ alert('复制失败，请手动复制'); }
+      });
+    });
+
+    document.getElementById('copyAll').addEventListener('click', async ()=>{
+      const all = (sp.crypto||[]).map(x=>`${x.label}: ${x.address}`).join('\n');
+      try{ await navigator.clipboard.writeText(all || ''); alert('已复制全部地址'); }catch(e){ alert('复制失败，请手动复制'); }
+    });
+  });
+</script>
+</body>
+</html>

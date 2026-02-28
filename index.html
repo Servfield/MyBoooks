@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <title data-site-title>《X》</title>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="stylesheet" href="assets/css/style.css" />
+  <script defer src="config/site.config.js"></script>
+  <script defer src="assets/js/app.js"></script>
+</head>
+<body>
+  <div class="nav">
+    <div class="container nav-inner">
+      <a class="brand" href="index.html">
+        <span data-site-title>《X》</span>
+        <span class="badge">GitHub Pages</span>
+      </a>
+      <div class="nav-links">
+        <a href="index.html">主页</a>
+        <a href="book/index.html">目录</a>
+        <a href="discuss.html">讨论</a>
+        <a href="sponsor.html">赞助</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="container">
+    <div class="hero">
+      <div class="card">
+        <div class="h1">你好，我是 <span data-author-name>随心随笔</span> 👋</div>
+        <div class="muted">
+          这里是我用 GitHub Pages 搭建的书籍网站。你可以从目录进入阅读，也可以在讨论区和我一起聊剧情。
+        </div>
+        <div class="btns">
+          <a class="btn primary" href="book/read.html">开始阅读</a>
+          <a class="btn" href="book/index.html">查看目录</a>
+          <a class="btn" href="discuss.html">去讨论</a>
+          <a class="btn" href="sponsor.html">赞助支持</a>
+        </div>
+        <div class="footer">提示：阅读页支持“古典/现代”风格切换（快捷键 M），沉浸模式（I），←/→ 切换章节。</div>
+      </div>
+
+      <div class="card">
+        <div class="h2">阅读小贴士</div>
+        <ul class="muted">
+          <li>主题：明/暗/羊皮纸/护眼绿（快捷键 T）</li>
+          <li>字号：<span class="kbd">[</span> / <span class="kbd">]</span></li>
+          <li>沉浸：<span class="kbd">I</span>（阅读页）</li>
+          <li>章节切换：<span class="kbd">←</span> / <span class="kbd">→</span></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="card" id="continueHome" style="margin-top:16px; display:none"></div>
+
+    <div class="footer">© <span data-author-name>随心随笔</span> · <span data-site-title>《X》</span></div>
+  </div>
+
+<script>
+  document.addEventListener('DOMContentLoaded', ()=>{
+    const cfg = window.SITE_CONFIG;
+    const box = document.getElementById('continueHome');
+    const last = window.__APP.getLastPosition();
+    if (!box || !last?.chapterId) return;
+    const ch = (cfg.chapters||[]).find(x=>x.id===last.chapterId) || cfg.chapters?.[0];
+    if (!ch) return;
+    const when = new Date(last.ts || Date.now());
+    box.style.display = '';
+    box.innerHTML = `
+      <div class="h2">继续阅读</div>
+      <div class="muted">上次读到：<strong>${ch.title}</strong> · 记录于 ${when.toLocaleString()}</div>
+      <div class="btns">
+        <a class="btn primary" href="book/read.html?c=${encodeURIComponent(ch.id)}#continue">继续阅读</a>
+        <a class="btn" href="book/index.html">打开目录</a>
+      </div>
+    `;
+  });
+</script>
+</body>
+</html>

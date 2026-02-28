@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <title>阅读 - 《X》</title>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="stylesheet" href="../assets/css/style.css" />
+  <script defer src="../config/site.config.js"></script>
+  <script defer src="../assets/js/app.js"></script>
+  <script defer src="../assets/js/book.js"></script>
+  <script defer src="../assets/js/giscus.js"></script>
+</head>
+<body>
+  <div class="progress"><div></div></div>
+
+  <div class="nav">
+    <div class="container nav-inner">
+      <a class="brand" href="../index.html"><span data-site-title>《X》</span><span class="badge">阅读</span></a>
+      <div class="nav-links">
+        <a href="../index.html">主页</a>
+        <a href="index.html">目录</a>
+        <a href="../discuss.html">讨论</a>
+        <a href="../sponsor.html">赞助</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="container">
+    <div class="reader-wrap">
+      <div class="sidebar">
+        <div class="card">
+          <div class="h2">阅读设置</div>
+          <div class="settings" data-settings-enhanced="1">
+            <div class="setting-row">
+              <span class="muted">风格</span>
+              <select id="styleSelect">
+                <option value="classic">古典纸书</option>
+                <option value="modern">现代文艺</option>
+              </select>
+            </div>
+            <div class="setting-row">
+              <span class="muted">沉浸</span>
+              <button class="btn" id="toggleImmersive">沉浸 (I)</button>
+            </div>
+            <div class="setting-row">
+              <span class="muted">主题</span>
+              <select id="themeSelect">
+                <option value="light">明</option>
+                <option value="dark">暗</option>
+                <option value="parchment">羊皮纸</option>
+                <option value="green">绿色护眼</option>
+              </select>
+            </div>
+            <div class="setting-row">
+              <span class="muted">字号</span>
+              <input id="fontSize" type="range" min="14" max="30" step="1" />
+            </div>
+            <div class="setting-row">
+              <span class="muted">行距</span>
+              <input id="lineHeight" type="range" min="1.4" max="2.4" step="0.1" />
+            </div>
+            <div class="setting-row">
+              <span class="muted">宽度</span>
+              <select id="widthSelect">
+                <option value="640px">窄</option>
+                <option value="760px">中</option>
+                <option value="820px">宽</option>
+                <option value="900px">超宽</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <div class="card" style="margin-top:12px">
+          <div class="h2">本章目录</div>
+          <div class="toc" id="toc"></div>
+          <div class="btns" style="margin-top:12px">
+            <a class="btn" id="prevChapter" href="#">上一章</a>
+            <a class="btn" id="nextChapter" href="#">下一章</a>
+          </div>
+          <div class="btns" style="margin-top:10px">
+            <a class="btn" href="index.html">回到目录</a>
+            <a class="btn" href="../discuss.html">总讨论区</a>
+          </div>
+        </div>
+
+        <div class="card" style="margin-top:12px">
+          <div class="h2">书签</div>
+          <div class="muted">快速保存当前位置，随时返回。</div>
+          <div class="btns" style="margin-top:10px">
+            <button class="btn" id="addBookmark">添加书签</button>
+          </div>
+          <div id="bookmarkList" style="margin-top:12px"></div>
+          <div class="muted" style="margin-top:10px">快捷键：<span class="kbd">[</span>/<span class="kbd">]</span> 字号，<span class="kbd">M</span> 风格，<span class="kbd">T</span> 主题，<span class="kbd">I</span> 沉浸，<span class="kbd">←</span>/<span class="kbd">→</span> 章节。</div>
+        </div>
+      </div>
+
+      <div>
+        <div class="reader">
+          <div class="reader-meta">
+            <div class="meta-left">
+              <span id="metaBook" class="badge"></span>
+              <span id="metaChapter" class="badge"></span>
+            </div>
+            <div class="meta-right">
+              <span id="metaTime" class="badge"></span>
+              <span id="metaProgress" class="badge progress-badge"></span>
+            </div>
+          </div>
+          <div class="reader-title" id="chapterTitle">章节标题</div>
+          <div class="reader-content" id="readerContent"></div>
+          <div class="reader-footer">
+            <span>© <span data-author-name>随心随笔</span></span>
+            <span class="muted">提示：按 <span class="kbd">I</span> 进入沉浸</span>
+          </div>
+          <div id="chapterCTA" style="margin-top:14px"></div>
+        </div>
+
+        <div class="card" style="margin-top:16px">
+          <div class="h2">本章讨论（按章节分区）</div>
+          <div class="muted">提示：这里的评论会按章节 id 分开（避免串楼）。</div>
+          <hr style="border:0;border-top:1px solid var(--border);margin:16px 0" />
+          <div id="giscusHost" data-giscus-term="chapter:ch-01"></div>
+          <div class="muted" style="margin-top:10px">如果看不到评论区，请按 README 配置 giscus。</div>
+        </div>
+
+        <div class="footer">© <span data-author-name>随心随笔</span> · 阅读页</div>
+      </div>
+    </div>
+  </div>
+
+  <button class="top-btn" title="回到顶部">↑ 顶部</button>
+  <div class="immersive-hint">沉浸模式：按 <span class="kbd">I</span> 退出 · <span class="kbd">←</span>/<span class="kbd">→</span> 切换章节</div>
+</body>
+</html>

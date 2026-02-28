@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <title>讨论区 - 《X》</title>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="stylesheet" href="assets/css/style.css" />
+  <script defer src="config/site.config.js"></script>
+  <script defer src="assets/js/app.js"></script>
+  <script defer src="assets/js/giscus.js"></script>
+</head>
+<body>
+  <div class="nav">
+    <div class="container nav-inner">
+      <a class="brand" href="index.html"><span data-site-title>《X》</span><span class="badge">讨论</span></a>
+      <div class="nav-links">
+        <a href="index.html">主页</a>
+        <a href="book/index.html">目录</a>
+        <a href="discuss.html">讨论</a>
+        <a href="sponsor.html">赞助</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="container">
+    <div class="card">
+      <div class="h1">总讨论区</div>
+      <div class="muted">这里是“全书总讨论”。每章阅读页底部也有“按章节讨论”（避免串楼）。</div>
+      <hr style="border:0;border-top:1px solid var(--border);margin:16px 0" />
+      <div class="muted">防滥用说明：评论基于 GitHub Discussions，需要登录 GitHub；你可以在仓库里删除、锁定、管理话题与用户。</div>
+    </div>
+
+    <div class="card" style="margin-top:16px">
+      <div class="h2">讨论守则（建议置顶）</div>
+      <ol class="muted">
+        <li>尽量标注“剧透范围”（例如：剧透到第 10 章）。</li>
+        <li>尊重不同解读，避免人身攻击与刷屏。</li>
+        <li>发现广告/灌水，可在 GitHub Discussions 里举报/删除/锁定。</li>
+      </ol>
+    </div>
+
+    <div class="card" style="margin-top:16px">
+      <div id="giscusHost" data-giscus-term="general"></div>
+      <div class="muted" style="margin-top:10px">如果看不到评论区，请按 README 配置 giscus（repo/repoId/categoryId）。</div>
+    </div>
+
+    <div class="footer">© <span data-author-name>随心随笔</span></div>
+  </div>
+</body>
+</html>
